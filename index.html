@@ -4,18 +4,376 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Мой гардероб — подбор образов</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-page: #fffdf5;
+      --bg-card: #ffffff;
+      --bg-soft-yellow: #fff6d6;
+      --bg-soft-pink: #ffeaf1;
+      --pink-border: #f6c6d6;
+      --yellow-border: #f3df9b;
+      --accent-pink: #d96b94;
+      --accent-pink-hover: #c55680;
+      --text-main: #3b2a32;
+      --text-muted: #7c636e;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fffdf5 0%, #fff6fa 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header {
+      background: linear-gradient(90deg, #fff4cc 0%, #ffe6ef 100%);
+      border-bottom: 1px solid var(--pink-border);
+      padding: 20px 0;
+      margin-bottom: 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--pink-border);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background: var(--accent-pink);
+      color: #ffffff;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding-bottom: 40px;
+    }
+
+    .card {
+      min-width: 0;
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--pink-border);
+      box-shadow: 0 8px 24px rgba(217, 107, 148, 0.06);
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    input,
+    select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--yellow-border);
+      border-radius: 12px;
+      font-size: 16px;
+      background: var(--bg-soft-yellow);
+      color: var(--text-main);
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent-pink);
+      background: #ffffff;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-pink);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-pink-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft-pink);
+      color: var(--text-main);
+      border: 1px solid var(--pink-border);
+    }
+
+    .weather-box {
+      background: var(--bg-soft-pink);
+      border: 1px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .weather-city-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .grow {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .weather-btn {
+      white-space: nowrap;
+    }
+
+    .weather-status {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .outfit-result {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg-soft-yellow);
+      border: 1px dashed var(--yellow-border);
+      border-radius: 14px;
+    }
+
+    .outfit-placeholder {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .sub-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--pink-border);
+      font-size: 14px;
+    }
+
+    .tip-card {
+      background: #fff4cc;
+      border-color: var(--yellow-border);
+    }
+
+    .outfit-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 12px;
+      background: var(--bg-soft-pink);
+      color: var(--text-main);
+      border: 1px solid var(--pink-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .wardrobe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #fffafb;
+      border: 1px solid var(--pink-border);
+      border-radius: 14px;
+    }
+
+    .item-meta {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-delete {
+      flex-shrink: 0;
+      background: var(--bg-soft-pink);
+      border: 1px solid var(--pink-border);
+      color: #b83b66;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Принудительный режим "Телефон" (включается кнопкой или на узких экранах) */
+    body.force-mobile .layout,
+    body.force-mobile .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    body.force-mobile .weather-city-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    body.force-mobile .weather-btn,
+    body.force-mobile .outfit-actions .btn {
+      width: 100%;
+    }
+
+    body.force-mobile .item-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Принудительный режим "ПК" (если включен вручную на узком экране) */
+    body.force-desktop .layout,
+    body.force-desktop .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* Автоматическая адаптация для экранов телефонов */
+    max-width: 850px {
+      body:not(.force-desktop) .layout,
+      body:not(.force-desktop) .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body:not(.force-desktop) .weather-city-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      body:not(.force-desktop) .weather-btn,
+      body:not(.force-desktop) .outfit-actions .btn {
+        width: 100%;
+      }
+
+      body:not(.force-desktop) .item-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="header">
-    <div class="container">
-      <h1>Капсула и образы</h1>
-      <p class="subtitle">Умный подбор комплектов под погоду, повод и твой стиль</p>
+    <div class="container header-inner">
+      <div>
+        <h1>Капсула и образы</h1>
+        <p class="subtitle">Умный подбор комплектов под погоду, повод и твой стиль</p>
+      </div>
+
+      <div class="view-switcher" aria-label="Выбор вида интерфейса">
+        <button id="modeAutoBtn" class="view-btn active" type="button">Авто</button>
+        <button id="modeDesktopBtn" class="view-btn" type="button">ПК</button>
+        <button id="modeMobileBtn" class="view-btn" type="button">Телефон</button>
+      </div>
     </div>
   </header>
 
   <main class="container layout">
-    <!-- БЛОК 1: ПОДБОР ОБРАЗА И ПОГОДА -->
     <section class="card">
       <h2>1. Погода и подбор образа</h2>
 
@@ -87,7 +445,6 @@
       </div>
     </section>
 
-    <!-- БЛОК 2: ДОБАВЛЕНИЕ ВЕЩИ -->
     <section class="card">
       <h2>2. Добавить вещь в гардероб</h2>
 
@@ -114,7 +471,7 @@
           <label class="field">
             <span>Теплоёмкость (1–5)</span>
             <select id="itemWarmth">
-              <option value="1">1 — очень лёгкое</option>
+              <option value="1">1 —очень лёгкое</option>
               <option value="2">2 — лёгкое</option>
               <option value="3" selected>3 — демисезон</option>
               <option value="4">4 — тёплое</option>
@@ -169,7 +526,6 @@
       </form>
     </section>
 
-    <!-- БЛОК 3: МОЙ ГАРДЕРОБ -->
     <section class="card full-width">
       <div class="section-head">
         <h2>3. Мой гардероб</h2>
@@ -180,6 +536,37 @@
     </section>
   </main>
 
+  <script>
+    const VIEW_KEY = "wardrobe_view_mode_v1";
+    const modeAutoBtn = document.getElementById("modeAutoBtn");
+    const modeDesktopBtn = document.getElementById("modeDesktopBtn");
+    const modeMobileBtn = document.getElementById("modeMobileBtn");
+
+    function applyViewMode(mode) {
+      document.body.classList.remove("force-desktop", "force-mobile");
+      modeAutoBtn.classList.remove("active");
+      modeDesktopBtn.classList.remove("active");
+      modeMobileBtn.classList.remove("active");
+
+      if (mode === "desktop") {
+        document.body.classList.add("force-desktop");
+        modeDesktopBtn.classList.add("active");
+      } else if (mode === "mobile") {
+        document.body.classList.add("force-mobile");
+        modeMobileBtn.classList.add("active");
+      } else {
+        modeAutoBtn.classList.add("active");
+      }
+
+      localStorage.setItem(VIEW_KEY, mode);
+    }
+
+    modeAutoBtn.addEventListener("click", () => applyViewMode("auto"));
+    modeDesktopBtn.addEventListener("click", () => applyViewMode("desktop"));
+    modeMobileBtn.addEventListener("click", () => applyViewMode("mobile"));
+
+    applyViewMode(localStorage.getItem(VIEW_KEY) || "auto");
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
