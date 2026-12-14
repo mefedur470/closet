@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мой гардероб — подбор образов</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Капсула и образы</h1>
+      <p class="subtitle">Умный подбор комплектов под погоду, повод и твой стиль</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- БЛОК 1: ПОДБОР ОБРАЗА И ПОГОДА -->
+    <section class="card">
+      <h2>1. Погода и подбор образа</h2>
+
+      <div class="weather-box">
+        <div class="weather-city-row">
+          <label class="field grow">
+            <span>Город для прогноза погоды</span>
+            <input id="cityInput" type="text" placeholder="Например: Чебоксары" />
+          </label>
+          <button id="fetchWeatherBtn" class="btn btn-secondary weather-btn" type="button">Узнать погоду</button>
+        </div>
+        <div id="weatherStatus" class="weather-status">
+          Введи город и нажми «Узнать погоду» или выбери параметры вручную ниже.
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Погода / температура</span>
+          <select id="weatherSelect">
+            <option value="cold">Холодно (ниже 0 °C)</option>
+            <option value="cool" selected>Прохладно (0…+10 °C)</option>
+            <option value="mild">Свежо (+11…+18 °C)</option>
+            <option value="warm">Тепло (выше +18 °C)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Осадки / ветер</span>
+          <select id="conditionSelect">
+            <option value="dry" selected>Сухо и спокойно</option>
+            <option value="wind">Ветрено</option>
+            <option value="rain">Дождь / снег</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Повод</span>
+          <select id="occasionSelect">
+            <option value="casual" selected>Повседневный / прогулка</option>
+            <option value="study">Учёба / работа</option>
+            <option value="smart">Мероприятие / дресс-код</option>
+            <option value="sport">Спорт / активность</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="generateOutfitBtn" class="btn btn-primary" type="button">Собрать образ</button>
+
+      <div id="outfitResult" class="outfit-result">
+        <div id="outfitOutput" class="outfit-placeholder">
+          Нажми «Собрать образ», и программа подберёт подходящие вещи из гардероба.
+        </div>
+
+        <div id="jewelryBox" class="sub-card">
+          <strong>Украшения к образу</strong>
+          <div id="jewelryOutput" class="item-meta">Появятся после сборки образа.</div>
+        </div>
+
+        <div id="tipBox" class="sub-card tip-card">
+          <strong>Совет дня</strong>
+          <div id="tipOutput" class="item-meta">Подсказка подстроится под погоду и настроение дня.</div>
+        </div>
+
+        <div class="outfit-actions">
+          <button id="nextOutfitBtn" class="btn btn-secondary" type="button">Другой вариант</button>
+          <button id="wearOutfitBtn" class="btn btn-secondary" type="button">Надену сегодня</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 2: ДОБАВЛЕНИЕ ВЕЩИ -->
+    <section class="card">
+      <h2>2. Добавить вещь в гардероб</h2>
+
+      <form id="addItemForm" class="form-stack">
+        <label class="field">
+          <span>Название вещи</span>
+          <input id="itemName" type="text" placeholder="Например: Укороченное чёрное пальто" required />
+        </label>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Категория / слой</span>
+            <select id="itemLayer">
+              <option value="base">Базовый слой (футболка, лонгслив)</option>
+              <option value="mid">Второй слой (худи, свитшот, трикотаж)</option>
+              <option value="bottom">Низ (джинсы, брюки, юбка)</option>
+              <option value="dress">Платье</option>
+              <option value="outer">Верхняя одежда (пальто, куртка)</option>
+              <option value="shoes">Обувь</option>
+              <option value="accessory">Аксессуары (шапка, шарф)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Теплоёмкость (1–5)</span>
+            <select id="itemWarmth">
+              <option value="1">1 — очень лёгкое</option>
+              <option value="2">2 — лёгкое</option>
+              <option value="3" selected>3 — демисезон</option>
+              <option value="4">4 — тёплое</option>
+              <option value="5">5 — очень тёплое</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Основной цвет</span>
+            <select id="itemColor">
+              <option value="black">Чёрный</option>
+              <option value="white">Белый / молочный</option>
+              <option value="grey">Серый</option>
+              <option value="beige">Бежевый / коричневый</option>
+              <option value="blue">Синий / деним</option>
+              <option value="accent">Яркий / акцентный</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Принт</span>
+            <select id="itemPattern">
+              <option value="plain" selected>Однотонная</option>
+              <option value="striped">Полоска / клетка</option>
+              <option value="print">Активный принт / надпись</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Стиль</span>
+            <select id="itemStyle">
+              <option value="casual" selected>Casual</option>
+              <option value="study">Учёба / Smart Casual</option>
+              <option value="smart">Нарядный / дресс-код</option>
+              <option value="sport">Спортивный</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Крой / длина</span>
+            <select id="itemFit">
+              <option value="straight" selected>Прямой / стандартный</option>
+              <option value="fitted">Облегающий</option>
+              <option value="oversized">Оверсайз / объёмный</option>
+              <option value="cropped">Укороченный</option>
+              <option value="midi">Миди</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Сохранить вещь</button>
+      </form>
+    </section>
+
+    <!-- БЛОК 3: МОЙ ГАРДЕРОБ -->
+    <section class="card full-width">
+      <div class="section-head">
+        <h2>3. Мой гардероб</h2>
+        <span id="itemsCountBadge" class="badge">0 вещей</span>
+      </div>
+
+      <div id="wardrobeList" class="wardrobe-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
