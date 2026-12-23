@@ -243,7 +243,6 @@ function getJewelrySuggestions(outfitItems, occasion, weather) {
   return suggestions.join("; ") + ".";
 }
 
-// РЕНДЕРИНГ МАНЕКЕНА В SVG
 function drawMannequin(outfitItems) {
   const itemMap = {};
   outfitItems.forEach((i) => {
@@ -257,6 +256,386 @@ function drawMannequin(outfitItems) {
   const outerColor = itemMap.outer ? COLOR_MAP[itemMap.outer.color] : null;
   const shoesColor = itemMap.shoes ? COLOR_MAP[itemMap.shoes.color] : null;
   const accColor = itemMap.accessory ? COLOR_MAP[itemMap.accessory.color] : null;
+
+  const isOuterCropped = itemMap.outer && itemMap.outer.fit === "cropped";
+  const isOuterLong = itemMap.outer && (itemMap.outer.fit === "oversized" || itemMap.outer.fit === "midi");
+  const isDressMidi = itemMap.dress && itemMap.dress.fit === "midi";
+
+  let outerSvg = "";
+  if (outerColor) {
+    const bottomY = isOuterCropped ? "165" : isOuterLong ? "220" : "190";
+    outerSvg = `
+      <path d="M62 65 C68 55, 132 55, 138 65 L145 78 L142 160 L128 175 L125 ${bottomY} L75 ${bottomY} L72 175 L58 160 L55 78 Z" fill="${outerColor.fill}" stroke="${outerColor.stroke}" stroke-width="2" />
+      <path d="M72 63 L82 110 L75 ${bottomY}" fill="none" stroke="${outerColor.accent}" stroke-width="2" />
+      <path d="M128 63 L118 110 L125 ${bottomY}" fill="none" stroke="${outerColor.accent}" stroke-width="2" />
+      <path d="M56 75 L42 120 L38 160 C38 165, 45 165, 47 160 L58 110 Z" fill="${outerColor.fill}" stroke="${outerColor.stroke}" stroke-width="1.5" />
+      <path d="M144 75 L158 120 L162 160 C162 165, 155 165, 153 160 L142 110 Z" fill="${outerColor.fill}" stroke="${outerColor.stroke}" stroke-width="1.5" />
+      <polygon points="75,60 100,85 82,105 70,80" fill="${outerColor.accent}" stroke="${outerColor.stroke}" stroke-width="1" />
+      <polygon points="125,60 100,85 118,105 130,80" fill="${outerColor.accent}" stroke="${outerColor.stroke}" stroke-width="1" />
+    `;
+  }
+
+  let midSvg = "";
+  if (midColor && !dressColor) {
+    midSvg = `
+      <path d="M65 65 C75 60, 125 60, 135 65 L140 100 L134 185 L66 185 L60 100 Z" fill="${midColor.fill}" stroke="${midColor.stroke}" stroke-width="1.5" />
+      <path d="M60 80 L44 125 L40 165 C40 170, 48 170, 50 165 L64 120 Z" fill="${midColor.fill}" stroke="${midColor.stroke}" stroke-width="1.2" />
+      <path d="M140 80 L156 125 L160 165 C160 170, 152 170, 150 165 L136 120 Z" fill="${midColor.fill}" stroke="${midColor.stroke}" stroke-width="1.2" />
+      <rect x="66" y="180" width="68" height="7" rx="2" fill="${midColor.accent}" />
+    `;
+  }
+
+  let baseSvg = "";
+  if (baseColor && !dressColor) {
+    baseSvg = `
+      <path d="M68 66 C75 62, 125 62, 132 66 L135 110 L131 175 L69 175 L65 110 Z" fill="${baseColor.fill}" stroke="${baseColor.stroke}" stroke-width="1.2" />
+      <path d="M85 64 C90 76, 110 76, 115 64 Z" fill="#f4d3c3" stroke="${baseColor.stroke}" stroke-width="1" />
+      <path d="M65 80 L50 110 L58 114 L68 95 Z" fill="${baseColor.fill}" stroke="${baseColor.stroke}" stroke-width="1" />
+      <path d="M135 80 L150 110 L142 114 L132 95 Z" fill="${baseColor.fill}" stroke="${baseColor.stroke}" stroke-width="1" />
+    `;
+  }
+
+  let dressSvg = "";
+  if (dressColor) {
+    const dBottom = isDressMidi ? "250" : "210";
+    dressSvg = `
+      <path d="M68 66 C75 62, 125 62, 132 66 L136 110 L126 170 L145 ${dBottom} L55 ${dBottom} L74 170 L64 110 Z" fill="${dressColor.fill}" stroke="${dressColor.stroke}" stroke-width="1.5" />
+      <path d="M84 64 C90 78, 110 78, 116 64 Z" fill="#f4d3c3" stroke="${dressColor.stroke}" stroke-width="1" />
+    `;
+  }
+
+  let bottomSvg = "";
+  if (bottomColor && !dressColor) {
+    bottomSvg = `
+      <path d="M68 175 L132 175 L135 210 L126 315 L102 315 L100 220 L98 315 L74 315 L65 210 Z" fill="${bottomColor.fill}" stroke="${bottomColor.stroke}" stroke-width="1.5" />
+      <line x1="68" y1="184" x2="132" y2="184" stroke="${bottomColor.accent}" stroke-width="2" />
+      <path d="M72 175 L75 220" stroke="${bottomColor.accent}" stroke-width="1" stroke-dasharray="2,2" />
+      <path d="M128 175 L125 220" stroke="${bottomColor.accent}" stroke-width="1" stroke-dasharray="2,2" />
+    `;
+  }
+
+  let shoesSvg = "";
+  if (shoesColor) {
+    shoesSvg = `
+      <path d="M68 315 L80 312 L92 316 L94 326 C94 329, 68 331, 66 325 Z" fill="${shoesColor.fill}" stroke="${shoesColor.stroke}" stroke-width="1.5" />
+      <path d="M132 315 L120 312 L108 316 L106 326 C106 329, 132 331, 134 325 Z" fill="${shoesColor.fill}" stroke="${shoesColor.stroke}" stroke-width="1.5" />
+      <line x1="68" y1="326" x2="94" y2="326" stroke="${shoesColor.accent}" stroke-width="1.5" />
+      <line x1="106" y1="326" x2="132" y2="326" stroke="${shoesColor.accent}" stroke-width="1.5" />
+    `;
+  }
+
+  let accSvg = "";
+  if (accColor) {
+    accSvg = `
+      <path d="M80 50 C80 35, 120 35, 120 50 L115 65 C115 75, 85 75, 85 65 Z" fill="${accColor.fill}" stroke="${accColor.stroke}" stroke-width="1.5" />
+      <path d="M86 65 L82 105 L96 108 L100 65 Z" fill="${accColor.fill}" stroke="${accColor.stroke}" stroke-width="1.2" />
+      <path d="M98 65 L102 115 L112 113 L110 65 Z" fill="${accColor.fill}" stroke="${accColor.stroke}" stroke-width="1.2" />
+    `;
+  }
+
+  return `
+    <svg viewBox="0 0 200 350" class="mannequin-svg" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="330" rx="42" ry="7" fill="#e8ded8" />
+      <path d="M76 200 L76 320 L90 320 L92 220 L96 220 L98 320 L112 320 L112 200 Z" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <path d="M68 318 C68 312, 80 312, 92 316 L92 324 L68 324 Z" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <path d="M132 318 C132 312, 120 312, 108 316 L108 324 L132 324 Z" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <path d="M65 65 C70 55, 130 55, 135 65 L132 175 C125 210, 75 210, 68 175 Z" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <rect x="90" y="45" width="20" height="20" rx="4" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <ellipse cx="100" cy="32" rx="18" ry="23" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <circle cx="80" cy="32" r="3.5" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <circle cx="120" cy="32" r="3.5" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <path d="M65 65 C55 80, 48 110, 45 160 C45 170, 53 170, 54 160 L62 90 Z" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      <path d="M135 65 C145 80, 152 110, 155 160 C155 170, 147 170, 146 160 L138 90 Z" fill="var(--mannequin-skin)" stroke="var(--mannequin-outline)" stroke-width="1" />
+      ${baseSvg}
+      ${dressSvg}
+      ${bottomSvg}
+      ${midSvg}
+      ${outerSvg}
+      ${shoesSvg}
+      ${accSvg}
+      <circle cx="79" cy="36" r="1.5" fill="#ffd700" />
+      <circle cx="121" cy="36" r="1.5" fill="#ffd700" />
+    </svg>
+  `;
+}
+
+function renderWardrobe() {
+  itemsCountBadge.textContent = `${items.length} ${getNoun(items.length, "вещь", "вещи", "вещей")}`;
+
+  if (items.length === 0) {
+    wardrobeList.innerHTML = `<p class="item-meta">Гардероб пока пуст — добавь первую вещь выше.</p>`;
+    return;
+  }
+
+  wardrobeList.innerHTML = items
+    .map(
+      (item) => `
+      <div class="item-card">
+        <div>
+          <strong>${escapeHtml(item.name)}</strong>
+          <p class="item-meta">
+            ${LABELS.layer[item.layer]} • Тепло: ${item.warmth}/5 • ${LABELS.color[item.color]} • ${LABELS.fit[item.fit]} • ${LABELS.style[item.style]}
+          </p>
+        </div>
+        <button class="btn-delete" type="button" onclick="deleteItem(${item.id})">Удалить</button>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function deleteItem(id) {
+  items = items.filter((item) => item.id !== id);
+  saveItems();
+  renderWardrobe();
+}
+
+addItemForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("itemName").value.trim();
+  if (!name) return;
+
+  const newItem = {
+    id: Date.now(),
+    name,
+    layer: document.getElementById("itemLayer").value,
+    warmth: Number(document.getElementById("itemWarmth").value),
+    color: document.getElementById("itemColor").value,
+    pattern: document.getElementById("itemPattern").value,
+    style: document.getElementById("itemStyle").value,
+    fit: document.getElementById("itemFit").value,
+  };
+
+  items.unshift(newItem);
+  saveItems();
+  renderWardrobe();
+  addItemForm.reset();
+});
+
+function pickByLayer(pool, layer) {
+  return pool.filter((item) => item.layer === layer);
+}
+
+function scoreOutfit(outfitItems, weather, condition, occasion) {
+  let score = 0;
+  const reasons = [];
+
+  const styleMatches = outfitItems.filter((i) => i.style === occasion || i.style === "casual").length;
+  score += styleMatches * 3;
+  if (styleMatches >= outfitItems.length - 1) {
+    reasons.push("вещи в одном стиле под повод");
+  }
+
+  const accents = outfitItems.filter((i) => i.color === "accent").length;
+  if (accents === 0) {
+    score += 4;
+    reasons.push("гармоничная базовая гамма");
+  } else if (accents === 1) {
+    score += 5;
+    reasons.push("один яркий цветовой акцент");
+  } else {
+    score -= 6;
+  }
+
+  const loudPatterns = outfitItems.filter((i) => i.pattern !== "plain").length;
+  if (loudPatterns <= 1) {
+    score += 3;
+    reasons.push("принты не спорят");
+  } else {
+    score -= 5;
+  }
+
+  const hasOversizedTop = outfitItems.some(
+    (i) => (i.layer === "mid" || i.layer === "outer") && i.fit === "oversized"
+  );
+  const hasStraightOrFittedBottom = outfitItems.some(
+    (i) => i.layer === "bottom" && (i.fit === "straight" || i.fit === "fitted")
+  );
+  if (hasOversizedTop && hasStraightOrFittedBottom) {
+    score += 3;
+    reasons.push("уравновешен силуэт");
+  }
+
+  const avgWarmth = outfitItems.reduce((sum, i) => sum + i.warmth, 0) / outfitItems.length;
+  const targetWarmth =
+    weather === "cold" ? 4.0 :
+    weather === "cool" ? 3.2 :
+    weather === "mild" ? 2.5 : 1.7;
+  const windBonus = condition === "wind" ? 0.4 : 0;
+  const diff = Math.abs(avgWarmth - (targetWarmth + windBonus));
+  score += Math.max(0, 6 - diff * 4);
+
+  const idsKey = outfitItems.map((i) => i.id).sort().join("-");
+  if (history.includes(idsKey)) {
+    score -= 10;
+  }
+
+  return { score, reasons: reasons.slice(0, 3), idsKey };
+}
+
+function buildOutfits() {
+  const weather = document.getElementById("weatherSelect").value;
+  const condition = document.getElementById("conditionSelect").value;
+  const occasion = document.getElementById("occasionSelect").value;
+
+  const needOuter = weather === "cold" || weather === "cool" || condition === "wind" || condition === "rain";
+  const needMid = weather === "cold" || weather === "cool";
+
+  const bases = pickByLayer(items, "base");
+  const mids = pickByLayer(items, "mid");
+  const bottoms = pickByLayer(items, "bottom");
+  const dresses = pickByLayer(items, "dress");
+  const outers = pickByLayer(items, "outer");
+  const shoesList = pickByLayer(items, "shoes");
+  const accessories = pickByLayer(items, "accessory");
+
+  const candidates = [];
+
+  const bottomPool = bottoms.length ? bottoms : [null];
+  const basePool = bases.length ? bases : [null];
+  const midPool = needMid && mids.length ? mids : [null, ...mids];
+  const outerPool = needOuter && outers.length ? outers : [null, ...outers];
+  const shoesPool = shoesList.length ? shoesList : [null];
+  const accPool = accessories.length ? [null, ...accessories] : [null];
+
+  for (const bottom of bottomPool) {
+    for (const base of basePool) {
+      for (const mid of midPool) {
+        for (const outer of outerPool) {
+          for (const shoes of shoesPool) {
+            for (const acc of accPool) {
+              const chosen = [base, mid, bottom, outer, shoes, acc].filter(Boolean);
+              if (chosen.length < 2) continue;
+              if (needOuter && outers.length && !outer) continue;
+
+              const evalResult = scoreOutfit(chosen, weather, condition, occasion);
+              candidates.push({ items: chosen, ...evalResult });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  for (const dress of dresses) {
+    for (const outer of outerPool) {
+      for (const shoes of shoesPool) {
+        for (const acc of accPool) {
+          const chosen = [dress, outer, shoes, acc].filter(Boolean);
+          if (chosen.length < 2) continue;
+          if (needOuter && outers.length && !outer) continue;
+
+          const evalResult = scoreOutfit(chosen, weather, condition, occasion);
+          candidates.push({ items: chosen, ...evalResult });
+        }
+      }
+    }
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  return candidates;
+}
+
+function renderCandidate() {
+  const weather = document.getElementById("weatherSelect").value;
+  const occasion = document.getElementById("occasionSelect").value;
+  updateDailyTip();
+
+  if (!generatedCandidates.length) {
+    outfitPlaceholder.style.display = "block";
+    outfitContent.style.display = "none";
+    outfitPlaceholder.innerHTML =
+      "Недостаточно вещей в гардеробе для сборки комплекта. Добавь ещё пару позиций (например, низ, верх и обувь).";
+    return;
+  }
+
+  outfitPlaceholder.style.display = "none";
+  outfitContent.style.display = "block";
+
+  const candidate = generatedCandidates[currentCandidateIndex];
+
+  outfitVariantTitle.textContent = `Вариант ${currentCandidateIndex + 1} из ${generatedCandidates.length}`;
+
+  outfitItemsList.innerHTML = candidate.items
+    .map(
+      (item) => `
+      <li>
+        <span class="layer-badge">${LABELS.layer[item.layer]}</span>
+        <span class="item-title">${escapeHtml(item.name)}</span>
+      </li>
+    `
+    )
+    .join("");
+
+  const explanation = candidate.reasons.length
+    ? `Почему подходит: ${candidate.reasons.join(", ")}.`
+    : "Собрано из доступных вещей под выбранные условия.";
+
+  outfitExplanation.textContent = explanation;
+  mannequinContainer.innerHTML = drawMannequin(candidate.items);
+  jewelryOutput.textContent = getJewelrySuggestions(candidate.items, occasion, weather);
+}
+
+fetchWeatherBtn.addEventListener("click", fetchWeatherByCity);
+
+document.getElementById("weatherSelect").addEventListener("change", updateDailyTip);
+document.getElementById("conditionSelect").addEventListener("change", updateDailyTip);
+
+generateOutfitBtn.addEventListener("click", () => {
+  generatedCandidates = buildOutfits();
+  currentCandidateIndex = 0;
+  renderCandidate();
+});
+
+nextOutfitBtn.addEventListener("click", () => {
+  if (!generatedCandidates.length) {
+    generatedCandidates = buildOutfits();
+  }
+  if (generatedCandidates.length > 0) {
+    currentCandidateIndex = (currentCandidateIndex + 1) % generatedCandidates.length;
+    renderCandidate();
+  }
+});
+
+wearOutfitBtn.addEventListener("click", () => {
+  if (!generatedCandidates.length) return;
+  const current = generatedCandidates[currentCandidateIndex];
+  if (!history.includes(current.idsKey)) {
+    history.push(current.idsKey);
+    saveHistory();
+  }
+  const statusEl = document.createElement("p");
+  statusEl.className = "item-meta";
+  statusEl.style.marginTop = "8px";
+  statusEl.innerHTML = "<strong>Отмечено как «Надену сегодня» — комплект сохранён в историю.</strong>";
+  outfitContent.appendChild(statusEl);
+  setTimeout(() => statusEl.remove(), 4000);
+});
+
+function getNoun(number, one, two, five) {
+  let n = Math.abs(number) % 100;
+  if (n >= 5 && n <= 20) return five;
+  n %= 10;
+  if (n === 1) return one;
+  if (n >= 2 && n <= 4) return two;
+  return five;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+loadSavedCity();
+updateDailyTip();
+renderWardrobe();
+
+if (cityInput.value.trim()) {
+  fetchWeatherByCity();
+}
+p.accessory.color] : null;
 
   const isOuterCropped = itemMap.outer && itemMap.outer.fit === "cropped";
   const isOuterLong = itemMap.outer && (itemMap.outer.fit === "oversized" || itemMap.outer.fit === "midi");
