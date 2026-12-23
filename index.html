@@ -10,16 +10,17 @@
     }
 
     :root {
-      --bg-page: #fffdf5;
+      --bg-page: #fbf8f3;
       --bg-card: #ffffff;
-      --bg-soft-yellow: #fff6d6;
-      --bg-soft-pink: #ffeaf1;
-      --pink-border: #f6c6d6;
-      --yellow-border: #f3df9b;
-      --accent-pink: #d96b94;
-      --accent-pink-hover: #c55680;
-      --text-main: #3b2a32;
-      --text-muted: #7c636e;
+      --bg-soft-gold: #fdf6e3;
+      --bg-soft-berry: #faebf0;
+      --gold-border: #e5cfa3;
+      --berry-border: #e8c3cf;
+      --accent-berry: #a8324a;
+      --accent-berry-hover: #8f263b;
+      --pine: #24473b;
+      --text-main: #2d2226;
+      --text-muted: #6e5a60;
       --mannequin-skin: #f4d3c3;
       --mannequin-outline: #d3a490;
     }
@@ -31,7 +32,10 @@
       width: 100%;
       overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #fffdf5 0%, #fff6fa 100%);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(229, 207, 163, 0.28) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(168, 50, 74, 0.10) 0%, transparent 26%),
+        linear-gradient(180deg, #fcfaf5 0%, #f5efe8 100%);
       color: var(--text-main);
       line-height: 1.5;
     }
@@ -43,11 +47,56 @@
       padding: 0 16px;
     }
 
+    /* Новогодняя гирлянда */
+    .garland {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      height: 18px;
+      padding: 0 8px;
+      background: var(--pine);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 4px;
+      animation: twinkle 2.2s infinite ease-in-out alternate;
+    }
+
+    .bulb.gold {
+      background: #ffd97d;
+      box-shadow: 0 0 8px #ffd97d;
+      animation-delay: 0s;
+    }
+
+    .bulb.red {
+      background: #f25c6e;
+      box-shadow: 0 0 8px #f25c6e;
+      animation-delay: 0.7s;
+    }
+
+    .bulb.mint {
+      background: #9ce6c2;
+      box-shadow: 0 0 8px #9ce6c2;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
     .header {
-      background: linear-gradient(90deg, #fff4cc 0%, #ffe6ef 100%);
-      border-bottom: 1px solid var(--pink-border);
-      padding: 18px 0;
-      margin-bottom: 20px;
+      background: linear-gradient(120deg, #1f4236 0%, #2d5949 55%, #5c2734 100%);
+      border-bottom: 3px solid var(--gold-border);
+      padding: 20px 0;
+      margin-bottom: 22px;
+      color: #fffdf8;
+      box-shadow: 0 6px 20px rgba(31, 66, 54, 0.14);
     }
 
     .header-inner {
@@ -61,28 +110,28 @@
     .header h1 {
       margin: 0 0 4px;
       font-size: 24px;
-      color: var(--text-main);
+      color: #fff8e7;
     }
 
     .subtitle {
       margin: 0;
-      color: var(--text-muted);
+      color: rgba(255, 248, 231, 0.85);
       font-size: 14px;
     }
 
     .view-switcher {
       display: inline-flex;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.14);
       padding: 4px;
       border-radius: 12px;
-      border: 1px solid var(--pink-border);
+      border: 1px solid rgba(229, 207, 163, 0.55);
     }
 
     .view-btn {
       border: none;
       background: transparent;
-      color: var(--text-main);
+      color: #fff8e7;
       padding: 6px 10px;
       border-radius: 9px;
       font-size: 13px;
@@ -91,8 +140,8 @@
     }
 
     .view-btn.active {
-      background: var(--accent-pink);
-      color: #ffffff;
+      background: #e5cfa3;
+      color: #24473b;
     }
 
     .layout {
@@ -107,8 +156,8 @@
       background: var(--bg-card);
       border-radius: 18px;
       padding: 18px;
-      border: 1px solid var(--pink-border);
-      box-shadow: 0 8px 24px rgba(217, 107, 148, 0.06);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 8px 24px rgba(45, 34, 38, 0.06);
     }
 
     .full-width {
@@ -118,7 +167,7 @@
     h2 {
       margin: 0 0 14px;
       font-size: 18px;
-      color: var(--text-main);
+      color: var(--pine);
     }
 
     .form-stack {
@@ -149,17 +198,17 @@
       max-width: 100%;
       min-width: 0;
       padding: 10px 12px;
-      border: 1px solid var(--yellow-border);
+      border: 1px solid var(--gold-border);
       border-radius: 12px;
       font-size: 16px;
-      background: var(--bg-soft-yellow);
+      background: var(--bg-soft-gold);
       color: var(--text-main);
     }
 
     input:focus,
     select:focus {
       outline: none;
-      border-color: var(--accent-pink);
+      border-color: var(--accent-berry);
       background: #ffffff;
     }
 
@@ -173,24 +222,25 @@
     }
 
     .btn-primary {
-      background: var(--accent-pink);
+      background: linear-gradient(90deg, var(--accent-berry) 0%, #c0435b 100%);
       color: #ffffff;
       width: 100%;
+      box-shadow: 0 4px 12px rgba(168, 50, 74, 0.22);
     }
 
     .btn-primary:hover {
-      background: var(--accent-pink-hover);
+      background: var(--accent-berry-hover);
     }
 
     .btn-secondary {
-      background: var(--bg-soft-pink);
+      background: var(--bg-soft-berry);
       color: var(--text-main);
-      border: 1px solid var(--pink-border);
+      border: 1px solid var(--berry-border);
     }
 
     .weather-box {
-      background: var(--bg-soft-pink);
-      border: 1px solid var(--pink-border);
+      background: linear-gradient(135deg, #f3f7f4 0%, #faebf0 100%);
+      border: 1px solid var(--gold-border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 14px;
@@ -217,12 +267,11 @@
       color: var(--text-main);
     }
 
-    /* БЛОК РЕЗУЛЬТАТА И МАНЕКЕНА */
     .outfit-result {
       margin-top: 14px;
       padding: 14px;
-      background: var(--bg-soft-yellow);
-      border: 1px dashed var(--yellow-border);
+      background: var(--bg-soft-gold);
+      border: 1px dashed #d6b676;
       border-radius: 14px;
     }
 
@@ -234,13 +283,12 @@
       padding: 20px 0;
     }
 
-    /* МАНЕКЕН И КОМПЛЕКТ */
     .outfit-visualizer {
       display: flex;
       gap: 16px;
       background: #ffffff;
       border-radius: 14px;
-      border: 1px solid var(--pink-border);
+      border: 1px solid var(--gold-border);
       padding: 14px;
       margin-bottom: 12px;
       align-items: stretch;
@@ -249,9 +297,14 @@
     .mannequin-wrapper {
       flex: 0 0 160px;
       position: relative;
-      background: #fbf8f5;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.9) 2px, transparent 3px),
+        radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.9) 2.5px, transparent 3.5px),
+        radial-gradient(circle at 30% 60%, rgba(255, 255, 255, 0.85) 2px, transparent 3px),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.85) 2px, transparent 3px),
+        linear-gradient(180deg, #eef4f6 0%, #f8f2eb 100%);
       border-radius: 10px;
-      border: 1px solid #efe3dc;
+      border: 1px solid var(--gold-border);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -267,6 +320,7 @@
 
     .outfit-info-panel {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -291,7 +345,7 @@
       font-size: 10px;
       text-transform: uppercase;
       font-weight: bold;
-      color: var(--accent-pink);
+      color: var(--accent-berry);
     }
 
     .outfit-list-styled .item-title {
@@ -304,13 +358,13 @@
       padding: 10px 12px;
       border-radius: 12px;
       background: #ffffff;
-      border: 1px solid var(--pink-border);
+      border: 1px solid var(--gold-border);
       font-size: 13px;
     }
 
     .tip-card {
-      background: #fff4cc;
-      border-color: var(--yellow-border);
+      background: #f3f7f4;
+      border-color: #b7cfc3;
     }
 
     .outfit-actions {
@@ -335,9 +389,9 @@
 
     .badge {
       font-size: 12px;
-      background: var(--bg-soft-pink);
-      color: var(--text-main);
-      border: 1px solid var(--pink-border);
+      background: var(--pine);
+      color: #fff8e7;
+      border: 1px solid var(--gold-border);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -354,8 +408,8 @@
       align-items: center;
       gap: 10px;
       padding: 12px 14px;
-      background: #fffafb;
-      border: 1px solid var(--pink-border);
+      background: #fdfbf8;
+      border: 1px solid var(--gold-border);
       border-radius: 14px;
     }
 
@@ -367,16 +421,15 @@
 
     .btn-delete {
       flex-shrink: 0;
-      background: var(--bg-soft-pink);
-      border: 1px solid var(--pink-border);
-      color: #b83b66;
+      background: var(--bg-soft-berry);
+      border: 1px solid var(--berry-border);
+      color: var(--accent-berry);
       padding: 6px 10px;
       border-radius: 10px;
       font-size: 13px;
       cursor: pointer;
     }
 
-    /* Принудительный режим "Телефон" */
     body.force-mobile .layout,
     body.force-mobile .form-grid {
       grid-template-columns: 1fr;
@@ -407,14 +460,15 @@
       max-width: 220px;
     }
 
-    /* Принудительный режим "ПК" */
-    body.force-desktop .layout,
-    body.force-desktop .form-grid {
+    body.force-desktop .layout {
       grid-template-columns: 1.1fr 0.9fr;
     }
 
-    /* Автоматическая адаптация */
-    max-width: 850px {
+    body.force-desktop .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 850px) {
       body:not(.force-desktop) .layout,
       body:not(.force-desktop) .form-grid {
         grid-template-columns: 1fr;
@@ -449,11 +503,24 @@
   </style>
 </head>
 <body>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb mint"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb mint"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb mint"></span>
+    <span class="bulb gold"></span>
+  </div>
+
   <header class="header">
     <div class="container header-inner">
       <div>
-        <h1>Капсула и образы</h1>
-        <p class="subtitle">Умный подбор комплектов под погоду, повод и твой стиль</p>
+        <h1>❄️ Капсула и образы</h1>
+        <p class="subtitle">Зимнее настроение и умный подбор комплектов под погоду и повод</p>
       </div>
 
       <div class="view-switcher" aria-label="Выбор вида интерфейса">
@@ -465,7 +532,6 @@
   </header>
 
   <main class="container layout">
-    <!-- БЛОК 1: ПОДБОР ОБРАЗА С МАНЕКЕНОМ -->
     <section class="card">
       <h2>1. Погода и подбор образа</h2>
 
@@ -513,19 +579,16 @@
         </label>
       </div>
 
-      <button id="generateOutfitBtn" class="btn btn-primary" type="button">Собрать образ</button>
+      <button id="generateOutfitBtn" class="btn btn-primary" type="button">Собрать образ ✨</button>
 
       <div id="outfitResult" class="outfit-result">
         <div id="outfitPlaceholder" class="outfit-placeholder">
-          Нажми «Собратьобраз», и программа оденет манекен в подходящий комплект!
+          Нажми «Собрать образ», и программа оденет манекен в подходящий комплект!
         </div>
 
-        <!-- Визуализация манекена и одежды -->
         <div id="outfitContent" style="display: none;">
           <div class="outfit-visualizer">
-            <div class="mannequin-wrapper" id="mannequinContainer">
-              <!-- Сюда встраивается динамический SVG-манекен с одеждой -->
-            </div>
+            <div class="mannequin-wrapper" id="mannequinContainer"></div>
             <div class="outfit-info-panel">
               <div>
                 <strong id="outfitVariantTitle">Вариант 1 из 1</strong>
@@ -553,7 +616,6 @@
       </div>
     </section>
 
-    <!-- БЛОК 2: ДОБАВЛЕНИЕ ВЕЩИ -->
     <section class="card">
       <h2>2. Добавить вещь в гардероб</h2>
 
@@ -612,7 +674,8 @@
           <label class="field">
             <span>Стиль</span>
             <select id="itemStyle">
-              <option value="casual" selected>Casual</option><option value="study">Учёба / Smart Casual</option>
+              <option value="casual" selected>Casual</option>
+              <option value="study">Учёба / Smart Casual</option>
               <option value="smart">Нарядный / дресс-код</option>
               <option value="sport">Спортивный</option>
             </select>
@@ -634,7 +697,6 @@
       </form>
     </section>
 
-    <!-- БЛОК 3: МОЙ ГАРДЕРОБ -->
     <section class="card full-width">
       <div class="section-head">
         <h2>3. Мой гардероб</h2>
