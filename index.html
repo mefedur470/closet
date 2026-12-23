@@ -20,6 +20,8 @@
       --accent-pink-hover: #c55680;
       --text-main: #3b2a32;
       --text-muted: #7c636e;
+      --mannequin-skin: #f4d3c3;
+      --mannequin-outline: #d3a490;
     }
 
     html,
@@ -44,7 +46,7 @@
     .header {
       background: linear-gradient(90deg, #fff4cc 0%, #ffe6ef 100%);
       border-bottom: 1px solid var(--pink-border);
-      padding: 20px 0;
+      padding: 18px 0;
       margin-bottom: 20px;
     }
 
@@ -95,7 +97,7 @@
 
     .layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 20px;
       padding-bottom: 40px;
     }
@@ -215,6 +217,7 @@
       color: var(--text-main);
     }
 
+    /* БЛОК РЕЗУЛЬТАТА И МАНЕКЕНА */
     .outfit-result {
       margin-top: 14px;
       padding: 14px;
@@ -227,15 +230,82 @@
       font-size: 14px;
       color: var(--text-muted);
       margin-bottom: 12px;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    /* МАНЕКЕН И КОМПЛЕКТ */
+    .outfit-visualizer {
+      display: flex;
+      gap: 16px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid var(--pink-border);
+      padding: 14px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+
+    .mannequin-wrapper {
+      flex: 0 0 160px;
+      position: relative;
+      background: #fbf8f5;
+      border-radius: 10px;
+      border: 1px solid #efe3dc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      min-height: 340px;
+    }
+
+    .mannequin-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 350px;
+    }
+
+    .outfit-info-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .outfit-list-styled {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .outfit-list-styled li {
+      margin-bottom: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .outfit-list-styled .layer-badge {
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: bold;
+      color: var(--accent-pink);
+    }
+
+    .outfit-list-styled .item-title {
+      font-weight: 600;
+      color: var(--text-main);
     }
 
     .sub-card {
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 10px 12px;
       border-radius: 12px;
       background: #ffffff;
       border: 1px solid var(--pink-border);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .tip-card {
@@ -306,7 +376,7 @@
       cursor: pointer;
     }
 
-    /* Принудительный режим "Телефон" (включается кнопкой или на узких экранах) */
+    /* Принудительный режим "Телефон" */
     body.force-mobile .layout,
     body.force-mobile .form-grid {
       grid-template-columns: 1fr;
@@ -327,13 +397,23 @@
       align-items: flex-start;
     }
 
-    /* Принудительный режим "ПК" (если включен вручную на узком экране) */
-    body.force-desktop .layout,
-    body.force-desktop .form-grid {
-      grid-template-columns: 1fr 1fr;
+    body.force-mobile .outfit-visualizer {
+      flex-direction: column;
+      align-items: center;
     }
 
-    /* Автоматическая адаптация для экранов телефонов */
+    body.force-mobile .mannequin-wrapper {
+      width: 100%;
+      max-width: 220px;
+    }
+
+    /* Принудительный режим "ПК" */
+    body.force-desktop .layout,
+    body.force-desktop .form-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    /* Автоматическая адаптация */
     max-width: 850px {
       body:not(.force-desktop) .layout,
       body:not(.force-desktop) .form-grid {
@@ -353,6 +433,17 @@
       body:not(.force-desktop) .item-card {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      body:not(.force-desktop) .outfit-visualizer {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      body:not(.force-desktop) .mannequin-wrapper {
+        width: 100%;
+        max-width: 200px;
+        min-height: 310px;
       }
     }
   </style>
@@ -374,6 +465,7 @@
   </header>
 
   <main class="container layout">
+    <!-- БЛОК 1: ПОДБОР ОБРАЗА С МАНЕКЕНОМ -->
     <section class="card">
       <h2>1. Погода и подбор образа</h2>
 
@@ -424,27 +516,44 @@
       <button id="generateOutfitBtn" class="btn btn-primary" type="button">Собрать образ</button>
 
       <div id="outfitResult" class="outfit-result">
-        <div id="outfitOutput" class="outfit-placeholder">
-          Нажми «Собрать образ», и программа подберёт подходящие вещи из гардероба.
+        <div id="outfitPlaceholder" class="outfit-placeholder">
+          Нажми «Собратьобраз», и программа оденет манекен в подходящий комплект!
         </div>
 
-        <div id="jewelryBox" class="sub-card">
-          <strong>Украшения к образу</strong>
-          <div id="jewelryOutput" class="item-meta">Появятся после сборки образа.</div>
-        </div>
+        <!-- Визуализация манекена и одежды -->
+        <div id="outfitContent" style="display: none;">
+          <div class="outfit-visualizer">
+            <div class="mannequin-wrapper" id="mannequinContainer">
+              <!-- Сюда встраивается динамический SVG-манекен с одеждой -->
+            </div>
+            <div class="outfit-info-panel">
+              <div>
+                <strong id="outfitVariantTitle">Вариант 1 из 1</strong>
+                <ul id="outfitItemsList" class="outfit-list-styled" style="margin-top: 8px;"></ul>
+              </div>
+              <div id="outfitExplanation" class="item-meta" style="border-top: 1px solid #efe3dc; padding-top: 6px;"></div>
+            </div>
+          </div>
 
-        <div id="tipBox" class="sub-card tip-card">
-          <strong>Совет дня</strong>
-          <div id="tipOutput" class="item-meta">Подсказка подстроится под погоду и настроение дня.</div>
-        </div>
+          <div id="jewelryBox" class="sub-card">
+            <strong>Украшения к образу</strong>
+            <div id="jewelryOutput" class="item-meta">Появятся после сборки образа.</div>
+          </div>
 
-        <div class="outfit-actions">
-          <button id="nextOutfitBtn" class="btn btn-secondary" type="button">Другой вариант</button>
-          <button id="wearOutfitBtn" class="btn btn-secondary" type="button">Надену сегодня</button>
+          <div id="tipBox" class="sub-card tip-card">
+            <strong>Совет дня</strong>
+            <div id="tipOutput" class="item-meta">Подсказка подстроится под погоду и настроение дня.</div>
+          </div>
+
+          <div class="outfit-actions">
+            <button id="nextOutfitBtn" class="btn btn-secondary" type="button">Другой вариант</button>
+            <button id="wearOutfitBtn" class="btn btn-secondary" type="button">Надену сегодня</button>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- БЛОК 2: ДОБАВЛЕНИЕ ВЕЩИ -->
     <section class="card">
       <h2>2. Добавить вещь в гардероб</h2>
 
@@ -471,7 +580,7 @@
           <label class="field">
             <span>Теплоёмкость (1–5)</span>
             <select id="itemWarmth">
-              <option value="1">1 —очень лёгкое</option>
+              <option value="1">1 — очень лёгкое</option>
               <option value="2">2 — лёгкое</option>
               <option value="3" selected>3 — демисезон</option>
               <option value="4">4 — тёплое</option>
@@ -503,8 +612,7 @@
           <label class="field">
             <span>Стиль</span>
             <select id="itemStyle">
-              <option value="casual" selected>Casual</option>
-              <option value="study">Учёба / Smart Casual</option>
+              <option value="casual" selected>Casual</option><option value="study">Учёба / Smart Casual</option>
               <option value="smart">Нарядный / дресс-код</option>
               <option value="sport">Спортивный</option>
             </select>
@@ -526,6 +634,7 @@
       </form>
     </section>
 
+    <!-- БЛОК 3: МОЙ ГАРДЕРОБ -->
     <section class="card full-width">
       <div class="section-head">
         <h2>3. Мой гардероб</h2>
